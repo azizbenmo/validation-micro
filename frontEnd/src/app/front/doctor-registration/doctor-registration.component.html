@@ -1,0 +1,198 @@
+<app-front-navbar></app-front-navbar>
+
+<div class="registration-page">
+  <div class="registration-container">
+    <div class="registration-card">
+      <!-- Header -->
+      <div class="card-header">
+        <div class="medical-icon">🏥</div>
+        <h1 class="card-title">Inscription Médecin</h1>
+        <p class="card-subtitle">Rejoignez Pedia Nephro - Plateforme de Néphrologie Pédiatrique</p>
+      </div>
+
+      <!-- Form -->
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="registration-form">
+        <!-- Nom complet -->
+        <div class="form-group">
+          <label for="fullName" class="form-label">
+            <span class="label-icon">👤</span>
+            Nom complet <span class="required">*</span>
+          </label>
+          <input id="fullName" type="text" formControlName="fullName" placeholder="Nom et prénom" class="form-input"
+            [class.input-error]="hasError('fullName', 'required') || hasError('fullName', 'minlength')" />
+          <span class="error-msg" *ngIf="hasError('fullName', 'required')">
+            Le nom complet est obligatoire.
+          </span>
+          <span class="error-msg" *ngIf="hasError('fullName', 'minlength')">
+            Le nom doit contenir au moins 2 caractères.
+          </span>
+        </div>
+
+        <!-- Username -->
+        <div class="form-group">
+          <label for="username" class="form-label">
+            <span class="label-icon">🔐</span>
+            Nom d'utilisateur <span class="required">*</span>
+          </label>
+          <input id="username" type="text" formControlName="username" placeholder="nom_utilisateur" class="form-input"
+            [class.input-error]="hasError('username', 'required') || hasError('username', 'minlength') || hasError('username', 'pattern')" />
+          <span class="error-msg" *ngIf="hasError('username', 'required')">
+            Le nom d'utilisateur est obligatoire.
+          </span>
+          <span class="error-msg" *ngIf="hasError('username', 'minlength')">
+            Le nom d'utilisateur doit contenir au moins 3 caractères.
+          </span>
+          <span class="error-msg" *ngIf="hasError('username', 'pattern')">
+            Utilisez uniquement des lettres, chiffres et underscores.
+          </span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email" class="form-label">
+            <span class="label-icon">📧</span>
+            Email <span class="required">*</span>
+          </label>
+          <input id="email" type="email" formControlName="email" placeholder="exemple@email.com" class="form-input"
+            [class.input-error]="hasError('email', 'required') || hasError('email', 'email')" />
+          <span class="error-msg" *ngIf="hasError('email', 'required')">
+            L'email est obligatoire.
+          </span>
+          <span class="error-msg" *ngIf="hasError('email', 'email')">
+            Format d'email invalide.
+          </span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <span class="label-icon">🔒</span>
+            Mot de passe <span class="required">*</span>
+          </label>
+          <div class="password-input-wrapper">
+            <input id="password" [type]="showPassword ? 'text' : 'password'" formControlName="password"
+              placeholder="Minimum 6 caractères" class="form-input"
+              [class.input-error]="hasError('password', 'required') || hasError('password', 'minlength')" />
+            <button type="button" class="password-toggle" (click)="togglePasswordVisibility()" tabindex="-1">
+              {{ showPassword ? '👁️' : '👁️‍🗨️' }}
+            </button>
+          </div>
+          <span class="error-msg" *ngIf="hasError('password', 'required')">
+            Le mot de passe est obligatoire.
+          </span>
+          <span class="error-msg" *ngIf="hasError('password', 'minlength')">
+            Le mot de passe doit contenir au moins 6 caractères.
+          </span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">
+            <span class="label-icon">🔒</span>
+            Confirmation du mot de passe <span class="required">*</span>
+          </label>
+          <div class="password-input-wrapper">
+            <input id="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'"
+              formControlName="confirmPassword" placeholder="Confirmez votre mot de passe" class="form-input"
+              [class.input-error]="hasError('confirmPassword', 'required') || hasError('confirmPassword', 'passwordMismatch')" />
+            <button type="button" class="password-toggle" (click)="toggleConfirmPasswordVisibility()" tabindex="-1">
+              {{ showConfirmPassword ? '👁️' : '👁️‍🗨️' }}
+            </button>
+          </div>
+          <span class="error-msg" *ngIf="hasError('confirmPassword', 'required')">
+            La confirmation du mot de passe est obligatoire.
+          </span>
+          <span class="error-msg" *ngIf="hasError('confirmPassword', 'passwordMismatch')">
+            Les mots de passe ne correspondent pas.
+          </span>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="phone" class="form-label">
+            <span class="label-icon">📱</span>
+            Téléphone <span class="required">*</span>
+          </label>
+          <input id="phone" type="tel" formControlName="phone" placeholder="+33 6 12 34 56 78" class="form-input"
+            [class.input-error]="hasError('phone', 'required') || hasError('phone', 'pattern')" />
+          <span class="error-msg" *ngIf="hasError('phone', 'required')">
+            Le numéro de téléphone est obligatoire.
+          </span>
+          <span class="error-msg" *ngIf="hasError('phone', 'pattern')">
+            Format de téléphone invalide.
+          </span>
+        </div>
+
+        <!-- Specialty -->
+        <div class="form-group">
+          <label for="specialty" class="form-label">
+            <span class="label-icon">⚕️</span>
+            Spécialité <span class="required">*</span>
+          </label>
+          <select id="specialty" formControlName="specialty" class="form-input"
+            [class.input-error]="hasError('specialty', 'required')">
+            <option value="" disabled selected>-- Choisir --</option>
+            <option *ngFor="let s of specialties" [value]="s">{{ s }}</option>
+          </select>
+          <span class="error-msg" *ngIf="hasError('specialty', 'required')">
+            La spécialité est obligatoire.
+          </span>
+        </div>
+
+        <!-- Years of Experience -->
+        <div class="form-group">
+          <label for="yearsOfExperience" class="form-label">
+            <span class="label-icon">📅</span>
+            Années d'expérience <span class="required">*</span>
+          </label>
+          <input id="yearsOfExperience" type="number" formControlName="yearsOfExperience" placeholder="Ex: 5"
+            class="form-input"
+            [class.input-error]="hasError('yearsOfExperience', 'required') || hasError('yearsOfExperience', 'min')" />
+          <span class="error-msg" *ngIf="hasError('yearsOfExperience', 'required')">
+            Le nombre d'années d'expérience est obligatoire.
+          </span>
+          <span class="error-msg" *ngIf="hasError('yearsOfExperience', 'min')">
+            L'expérience ne peut pas être négative.
+          </span>
+        </div>
+
+        <!-- CV Upload -->
+        <div class="form-group">
+          <label for="cv" class="form-label">
+            <span class="label-icon">📄</span>
+            Curriculum Vitae (PDF) <span class="required">*</span>
+          </label>
+          <div class="file-input-wrapper">
+            <input id="cv" type="file" (change)="onFileChange($event)" accept=".pdf" class="form-input"
+              [class.input-error]="hasError('cv', 'required') || hasError('cv', 'pdfOnly')" />
+          </div>
+          <span class="error-msg" *ngIf="hasError('cv', 'required')">
+            Le CV est obligatoire.
+          </span>
+          <span class="error-msg" *ngIf="hasError('cv', 'pdfOnly')">
+            Seuls les fichiers PDF sont acceptés.
+          </span>
+          <span class="help-text">Veuillez télécharger votre CV au format PDF.</span>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit" [disabled]="form.invalid || loading">
+          <span *ngIf="loading" class="spinner"></span>
+          <span *ngIf="!loading">S'inscrire en tant que Médecin</span>
+          <span *ngIf="loading">Inscription en cours...</span>
+        </button>
+
+        <!-- Login Link -->
+        <div class="form-footer">
+          <p>Déjà inscrit ? <a routerLink="/login" class="link">Se connecter</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Snackbar -->
+  <div *ngIf="snackbarVisible" class="snackbar" [class.snackbar-success]="successMessage"
+    [class.snackbar-error]="errorMessage">
+    <span>{{ successMessage || errorMessage }}</span>
+  </div>
+</div>

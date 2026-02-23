@@ -1,0 +1,23 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('e') + ')'">
+  <div class="header-overlay">
+    <h2>Ajouter un Traitement</h2>
+  </div>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="prescriptionId" type="number" placeholder="ID Prescription" />
+    <input formControlName="nomMedicament" placeholder="Nom du médicament" />
+    <input formControlName="dosage" placeholder="Dosage" />
+    <input formControlName="frequence" placeholder="Fréquence" />
+    <input formControlName="dateDebut" type="date" placeholder="Date de début" />
+    <input formControlName="dateFin" type="date" placeholder="Date de fin" />
+    <select formControlName="statut">
+      <option value="">Sélectionner le statut</option>
+      <option value="Actif">Actif</option>
+      <option value="Terminé">Terminé</option>
+      <option value="Interrompu">Interrompu</option>
+    </select>
+    <button type="submit">Ajouter Traitement</button>
+  </div>
+</form>

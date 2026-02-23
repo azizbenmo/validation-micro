@@ -1,0 +1,12 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('l') + ')'">
+  <div class="header-overlay">
+    <h2>Ajouter un Rôle</h2>
+  </div>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="nomRole" placeholder="Nom du rôle" />
+    <button type="submit">Ajouter Rôle</button>
+  </div>
+</form>

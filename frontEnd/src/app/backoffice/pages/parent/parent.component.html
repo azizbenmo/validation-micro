@@ -1,0 +1,175 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('k') + ')'">
+  <div class="header-overlay">
+    <h2>Parents</h2>
+  </div>
+</div>
+
+<div class="user-list">
+  <div class="list-header">
+    <h3>Liste des parents</h3>
+    <div>
+      <input type="text" placeholder="Rechercher (nom, email, id)…" (input)="onSearch(($any($event.target)).value)" />
+    </div>
+    <button type="button" (click)="showForm = !showForm">
+      {{ showForm ? 'Fermer' : 'Ajouter un parent' }}
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  @if (loading) {
+  <div class="loading">Chargement des parents..</div>
+  }
+  <table *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Nom complet</th>
+        <th>Email</th>
+        <th>Téléphone</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="parents.length === 0">
+        <td colspan="5">Aucun parent pour le moment.</td>
+      </tr>
+      <tr *ngFor="let parent of parents; trackBy: trackParentId">
+        <td>{{ parent.username }}</td>
+        <td>{{ parent.fullName }}</td>
+        <td>{{ parent.email }}</td>
+        <td>{{ parent.phone }}</td>
+        <td class="actions">
+          <button type="button" class="btn-small" (click)="viewParentDetail(parent)">Gérer enfants</button>
+          <button type="button" class="btn-small" (click)="editParent(parent)">Modifier</button>
+          <button type="button" class="btn-small btn-danger" (click)="deleteParent(parent)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loading">
+    <div class="user-list-paginator">
+      <button type="button" (click)="prevPage()" [disabled]="loading || page === 0">Précédent</button>
+      <span>Page {{ page + 1 }} / {{ totalPages }}</span>
+      <button type="button" (click)="nextPage()" [disabled]="loading || page + 1 >= totalPages">Suivant</button>
+      <label>
+        Par page
+        <select (change)="changeSize(($any($event.target)).value)">
+          <option [selected]="size===3" value="3">3</option>
+          <option [selected]="size===5" value="5">5</option>
+          <option [selected]="size===10" value="10">10</option>
+          <option [selected]="size===15" value="15">15</option>
+        </select>
+      </label>
+      <span>Total: {{ totalElements }}</span>
+    </div>
+  </div>
+</div>
+
+<form *ngIf="showForm" [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="username" placeholder="Nom d'utilisateur" />
+    <input formControlName="email" type="email" placeholder="Email" />
+    <input formControlName="password" type="password" placeholder="Mot de passe" />
+    <input formControlName="fullName" placeholder="Nom complet" />
+    <input formControlName="phone" placeholder="Téléphone" />
+    <input formControlName="address" placeholder="Adresse" />
+    <button type="submit">
+      {{ editingParent ? 'Mettre à jour' : 'Ajouter un parent' }}
+    </button>
+  </div>
+</form>
+
+<!-- Recherche globale Patients -->
+
+<!-- Vue détail parent avec gestion des enfants -->
+<div *ngIf="showDetailParent && selectedParent" class="parent-detail">
+  <div class="detail-header">
+    <h3>Patients (enfants) de {{ selectedParent.fullName }}</h3>
+    <button type="button" (click)="closeDetailParent()">Fermer</button>
+  </div>
+
+  <div class="detail-info">
+    <p><strong>Email:</strong> {{ selectedParent.email }}</p>
+    <p><strong>Téléphone:</strong> {{ selectedParent.phone }}</p>
+    <p><strong>Adresse:</strong> {{ selectedParent.address }}</p>
+  </div>
+
+  <div class="list-header">
+    <h4>Liste des patients</h4>
+    <button type="button" (click)="showFormEnfant = !showFormEnfant">
+      {{ showFormEnfant ? 'Fermer' : 'Ajouter un patient' }}
+    </button>
+  </div>
+
+  <div *ngIf="loadingEnfants">Chargement des patients...</div>
+  <div *ngIf="errorMessageEnfant" class="error">{{ errorMessageEnfant }}</div>
+
+  <table *ngIf="!loadingEnfants">
+    <thead>
+      <tr>
+        <th>Nom du patient</th>
+        <th>Date de naissance</th>
+        <th>Sexe</th>
+        <th>Médecin</th>
+        <th>Parent</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="enfants.length === 0">
+        <td colspan="6">Aucun patient enregistré pour ce parent.</td>
+      </tr>
+      <tr *ngFor="let patient of enfants; trackBy: trackChildId">
+        <td>{{ patient.fullName || patient.full_name || '-' }}</td>
+        <td>{{ (patient.birthDate || patient.birth_date) | date:'dd/MM/yyyy' }}</td>
+        <td>{{ patient.gender === 'M' ? 'Masculin' : patient.gender === 'F' ? 'Féminin' : '-' }}</td>
+        <td>{{ patient.doctorName || '-' }}</td>
+        <td>{{ patient.parentName || selectedParent.fullName || '-' }}</td>
+        <td class="actions">
+          <button type="button" class="btn-small btn-danger" (click)="deleteEnfant(patient)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <form *ngIf="showFormEnfant" [formGroup]="formEnfant" (ngSubmit)="submitEnfant()" class="form">
+    <div class="form-content">
+      <div>
+        <input formControlName="username" placeholder="Nom d'utilisateur"
+          [class.error-input]="formEnfant.get('username')?.invalid && formEnfant.get('username')?.touched" />
+        <small *ngIf="formEnfant.get('username')?.invalid && formEnfant.get('username')?.touched" class="error-text">
+          Le nom d'utilisateur est requis
+        </small>
+      </div>
+      <div>
+        <input formControlName="fullName" placeholder="Nom complet"
+          [class.error-input]="formEnfant.get('fullName')?.invalid && formEnfant.get('fullName')?.touched" />
+        <small *ngIf="formEnfant.get('fullName')?.invalid && formEnfant.get('fullName')?.touched" class="error-text">
+          Le nom complet est requis
+        </small>
+      </div>
+      <div>
+        <input formControlName="birthDate" type="date" placeholder="Date de naissance"
+          [class.error-input]="formEnfant.get('birthDate')?.invalid && formEnfant.get('birthDate')?.touched" />
+        <small *ngIf="formEnfant.get('birthDate')?.invalid && formEnfant.get('birthDate')?.touched" class="error-text">
+          La date de naissance est requise
+        </small>
+      </div>
+      <div>
+        <select formControlName="gender"
+          [class.error-input]="formEnfant.get('gender')?.invalid && formEnfant.get('gender')?.touched">
+          <option value="">Sélectionner le sexe</option>
+          <option value="M">Masculin</option>
+          <option value="F">Féminin</option>
+        </select>
+        <small *ngIf="formEnfant.get('gender')?.invalid && formEnfant.get('gender')?.touched" class="error-text">
+          Le sexe est requis
+        </small>
+      </div>
+      <div>
+        <input formControlName="doctorId" type="number" placeholder="ID du médecin" min="1" />
+      </div>
+      <button type="submit">Ajouter le patient</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,355 @@
+@import '../../shared/styles/form-base.scss';
+
+.user-list {
+  margin-top: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+
+  /* Style amélioré pour la barre de recherche */
+  .list-header > div {
+    display: flex;
+    align-items: center;
+  }
+  .list-header input[type="text"] {
+    padding: 8px 14px;
+    border: 1.5px solid #b3c6e0;
+    border-radius: 24px;
+    font-size: 15px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+    margin-right: 12px;
+    background: #f7fafd;
+    box-shadow: 0 1px 2px rgba(156, 203, 241, 0.08);
+  }
+  .list-header input[type="text"]:focus {
+    border-color: #4f8edc;
+    box-shadow: 0 0 0 2px #cfe2fa;
+    background: #fff;
+  }
+
+  /* Style amélioré pour le pagineur */
+  .user-list-paginator {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    margin: 18px 0 8px 0;
+  }
+  .user-list-paginator button {
+    background: #e3eefd;
+    color: #2563eb;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 0 4px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .user-list-paginator button:disabled {
+    background: #f1f5f9;
+    color: #b0b8c1;
+    cursor: not-allowed;
+  }
+  .user-list-paginator button:not(:disabled):hover {
+    background: #2563eb;
+    color: #fff;
+  }
+  .user-list-paginator span {
+    font-size: 15px;
+    color: #333;
+    font-weight: 500;
+  }
+  .user-list-paginator select {
+    border-radius: 16px;
+    padding: 4px 10px;
+    border: 1px solid #b3c6e0;
+    background: #f7fafd;
+    font-size: 14px;
+    margin-left: 6px;
+  }
+  .user-list-paginator label {
+    font-size: 14px;
+    color: #555;
+    margin-right: 4px;
+  }
+
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    button {
+      width: auto;
+      padding-inline: 18px;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+
+    thead {
+      background: #f4f7fb;
+
+      th {
+        text-align: left;
+        padding: 10px 12px;
+        font-weight: 600;
+        color: #555;
+        border-bottom: 1px solid #e1e6ef;
+      }
+    }
+
+    tbody {
+      tr {
+        &:nth-child(even) {
+          background: #fafbff;
+        }
+
+        &:hover {
+          background: #eef5ff;
+        }
+      }
+
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #f0f2f7;
+        color: #444;
+      }
+
+      td.actions {
+        white-space: nowrap;
+
+        .btn-small {
+          width: auto;
+          padding: 6px 10px;
+          font-size: 12px;
+          margin-right: 6px;
+        }
+
+        .btn-danger {
+          background: #f87171;
+
+          &:hover {
+            background: #ef4444;
+          }
+        }
+      }
+    }
+  }
+
+  .error {
+    margin-bottom: 8px;
+    color: #b3261e;
+    font-size: 13px;
+  }
+}
+
+.form {
+  margin-top: 24px;
+  max-width: 700px;
+
+  .form-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px 24px;
+    align-items: flex-end;
+  }
+
+  label {
+    margin-top: 4px;
+  }
+
+  button {
+    margin-top: 8px;
+  }
+}
+
+.parent-detail {
+  margin-top: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+
+  .detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e1e6ef;
+
+    h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    button {
+      width: auto;
+      padding-inline: 18px;
+    }
+  }
+
+  .detail-info {
+    margin-bottom: 24px;
+    padding: 16px;
+    background: #f4f7fb;
+    border-radius: 8px;
+
+    p {
+      margin: 8px 0;
+      color: #555;
+      font-size: 14px;
+
+      strong {
+        color: #333;
+      }
+    }
+  }
+
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h4 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    button {
+      width: auto;
+      padding-inline: 18px;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 16px;
+
+    thead {
+      background: #f4f7fb;
+
+      th {
+        text-align: left;
+        padding: 10px 12px;
+        font-weight: 600;
+        color: #555;
+        border-bottom: 1px solid #e1e6ef;
+      }
+    }
+
+    tbody {
+      tr {
+        &:nth-child(even) {
+          background: #fafbff;
+        }
+
+        &:hover {
+          background: #eef5ff;
+        }
+      }
+
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #f0f2f7;
+        color: #444;
+      }
+
+      td.actions {
+        white-space: nowrap;
+
+        .btn-small {
+          width: auto;
+          padding: 6px 10px;
+          font-size: 12px;
+        }
+
+        .btn-danger {
+          background: #f87171;
+
+          &:hover {
+            background: #ef4444;
+          }
+        }
+      }
+    }
+  }
+
+  .error {
+    margin-bottom: 8px;
+    color: #b3261e;
+    font-size: 13px;
+  }
+
+    .form {
+      margin-top: 24px;
+      max-width: 700px;
+
+      .form-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px 24px;
+        align-items: flex-start;
+
+        > div {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .error-input {
+          border-color: #f87171 !important;
+          border-width: 2px;
+        }
+
+        .error-text {
+          color: #b3261e;
+          font-size: 12px;
+          margin-top: 4px;
+        }
+      }
+
+      select {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+
+      input, select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+
+        &:focus {
+          outline: none;
+          border-color: #9ccbf1;
+        }
+      }
+    }
+  }
+

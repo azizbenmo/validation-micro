@@ -1,0 +1,14 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('d') + ')'">
+  <div class="header-overlay">
+    <h2>Ajouter une Prescription</h2>
+  </div>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="patientId" type="number" placeholder="ID Patient" />
+    <input formControlName="datePrescription" type="date" placeholder="Date de prescription" />
+    <input formControlName="medecin" placeholder="Médecin" />
+    <button type="submit">Ajouter Prescription</button>
+  </div>
+</form>

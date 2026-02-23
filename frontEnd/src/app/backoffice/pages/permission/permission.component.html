@@ -1,0 +1,12 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('m') + ')'">
+  <div class="header-overlay">
+    <h2>Ajouter une Permission</h2>
+  </div>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="nomPermission" placeholder="Nom de la permission" />
+    <button type="submit">Ajouter Permission</button>
+  </div>
+</form>

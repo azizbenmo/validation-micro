@@ -1,0 +1,15 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('h') + ')'">
+  <div class="header-overlay">
+    <h2>Ajouter un Rapport Clinique</h2>
+  </div>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="patientId" type="number" placeholder="ID Patient" />
+    <input formControlName="periode" placeholder="Période" />
+    <textarea formControlName="resume" placeholder="Résumé" rows="6"></textarea>
+    <input formControlName="dateGeneration" type="date" placeholder="Date de génération" />
+    <button type="submit">Ajouter Rapport Clinique</button>
+  </div>
+</form>

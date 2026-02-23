@@ -1,0 +1,479 @@
+// Style paginateur inspiré patient/doctor
+.user-list-paginator {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  font-size: 14px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  }
+
+  button {
+    background: #3b82f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &:hover:not(:disabled) {
+      background: #2563eb;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    &:disabled {
+      background: #f1f5f9;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+  }
+
+  span {
+    font-weight: 600;
+    color: #475569;
+    background: #f8fafc;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #f1f5f9;
+  }
+
+  .total-elements {
+    background: #eff6ff;
+    color: #1e40af;
+    border-color: #dbeafe;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: #64748b;
+    margin-left: auto;
+  }
+
+  select {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 14px;
+    background: #ffffff;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+
+    &:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+  }
+}
+
+// Style moderne pour les cartes utilisateurs
+.user-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.user-card {
+  background: #f8fafc;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  padding: 24px 20px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: box-shadow 0.2s, transform 0.2s;
+  border: 1px solid #e5e7eb;
+  position: relative;
+  min-height: 180px;
+
+  &:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.13);
+    transform: translateY(-2px) scale(1.01);
+    border-color: #60a5fa;
+  }
+}
+
+.user-card-content h4 {
+  margin: 0 0 8px 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.user-card-content p {
+  margin: 2px 0 0 0;
+  color: #374151;
+  font-size: 15px;
+}
+
+.user-card .actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+.user-card .btn-small {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+
+.user-card .btn-small:hover {
+  background: #1d4ed8;
+}
+
+.user-card .btn-danger {
+  background: #f87171;
+}
+
+.user-card .btn-danger:hover {
+  background: #ef4444;
+}
+
+.no-users {
+  color: #64748b;
+  font-size: 16px;
+  text-align: center;
+  padding: 32px 0;
+}
+
+@import '../../shared/styles/form-base.scss';
+
+// Améliorations visuelles et responsive
+.page-header {
+  margin-bottom: 32px;
+  box-shadow: 0 2px 12px rgba(156, 203, 241, 0.18);
+
+  h2 {
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px #cfe8f9;
+  }
+}
+
+.user-list {
+  margin-top: 20px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(156, 203, 241, 0.13);
+  padding: 28px 20px 20px 20px;
+  overflow-x: auto;
+  min-width: 320px;
+}
+
+.list-header {
+  flex-wrap: wrap;
+  gap: 12px;
+
+  h3 {
+    color: #2563eb;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  input[type="text"] {
+    min-width: 220px;
+    border: 1.5px solid #cfe8f9;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 15px;
+    margin-right: 10px;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: #2563eb;
+    }
+  }
+
+  button {
+    background: linear-gradient(90deg, #2563eb 60%, #60a5fa 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(96, 165, 250, 0.08);
+    transition: background 0.2s, transform 0.2s;
+
+    &:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px) scale(1.03);
+    }
+  }
+}
+
+table {
+  margin-top: 10px;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(156, 203, 241, 0.08);
+
+  thead th {
+    background: #f4f7fb;
+    color: #2563eb;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 12px 10px;
+    border-bottom: 2px solid #cfe8f9;
+  }
+
+  tbody td {
+    padding: 10px 10px;
+    border-bottom: 1px solid #f0f2f7;
+    color: #374151;
+    font-size: 15px;
+  }
+
+  tbody tr {
+    transition: background 0.18s;
+
+    &:hover {
+      background: #e0edfa;
+    }
+  }
+
+  td.actions {
+    .btn-small {
+      margin-right: 6px;
+      background: #2563eb;
+      color: #fff;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      border: none;
+      transition: background 0.18s;
+
+      &:hover {
+        background: #1d4ed8;
+      }
+    }
+
+    .btn-danger {
+      background: #f87171;
+
+      &:hover {
+        background: #ef4444;
+      }
+    }
+  }
+}
+
+.error {
+  color: #b3261e;
+  background: #ffeaea;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.form {
+  margin-top: 32px;
+  background: #f8fafc;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(156, 203, 241, 0.08);
+
+  .form-content {
+    padding: 24px 18px 10px 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px 24px;
+    align-items: flex-end;
+  }
+
+  input,
+  select {
+    border: 1.5px solid #cfe8f9;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 15px;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: #2563eb;
+    }
+  }
+
+  button[type="submit"] {
+    background: linear-gradient(90deg, #2563eb 60%, #60a5fa 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 10px;
+    box-shadow: 0 2px 8px rgba(96, 165, 250, 0.08);
+    transition: background 0.2s, transform 0.2s;
+
+    &:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px) scale(1.03);
+    }
+  }
+
+  .error-text {
+    color: #b3261e;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 700px) {
+
+  .user-list,
+  .form {
+    padding: 10px 2vw;
+  }
+
+  .form-content {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  table thead th,
+  table tbody td {
+    font-size: 13px;
+    padding: 8px 4px;
+  }
+}
+
+.user-list {
+  margin-top: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    button {
+      width: auto;
+      padding-inline: 18px;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+
+    thead {
+      background: #f4f7fb;
+
+      th {
+        text-align: left;
+        padding: 10px 12px;
+        font-weight: 600;
+        color: #555;
+        border-bottom: 1px solid #e1e6ef;
+      }
+    }
+
+    tbody {
+      tr {
+        &:nth-child(even) {
+          background: #fafbff;
+        }
+
+        &:hover {
+          background: #eef5ff;
+        }
+      }
+
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #f0f2f7;
+        color: #444;
+      }
+
+      td.actions {
+        white-space: nowrap;
+
+        .btn-small {
+          width: auto;
+          padding: 6px 10px;
+          font-size: 12px;
+          margin-right: 6px;
+        }
+
+        .btn-danger {
+          background: #f87171;
+
+          &:hover {
+            background: #ef4444;
+          }
+        }
+      }
+    }
+  }
+
+  .error {
+    margin-bottom: 8px;
+    color: #b3261e;
+    font-size: 13px;
+  }
+}
+
+// Formulaire d'ajout d'utilisateur
+.form {
+  margin-top: 24px;
+  max-width: 700px;
+
+  .form-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px 24px;
+    align-items: flex-end;
+  }
+
+  label {
+    margin-top: 4px;
+  }
+
+  button {
+    margin-top: 8px;
+  }
+}

@@ -1,0 +1,16 @@
+<div class="modal">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Nom <input formControlName="fullName"></label>
+    <label>Date de naissance <input type="date" formControlName="birthDate"></label>
+    <label>Sexe
+      <select formControlName="gender">
+        <option value="F">Fille</option>
+        <option value="M">Garçon</option>
+      </select>
+    </label>
+
+
+    <button type="submit" [disabled]="form.invalid">Enregistrer</button>
+    <button type="button" (click)="close.emit(false)">Annuler</button>
+  </form>
+</div>

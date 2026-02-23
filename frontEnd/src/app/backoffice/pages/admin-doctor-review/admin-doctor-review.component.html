@@ -1,0 +1,74 @@
+<div class="admin-doctor-review">
+  <div class="page-header-inner">
+    <h2>Validation des candidatures médecins</h2>
+    <p class="subtitle">Médecins en attente de validation</p>
+  </div>
+
+  <div class="list-header">
+    <input type="text" placeholder="Rechercher docteur (nom, email, id)…"
+      (input)="onSearch(($any($event.target)).value)" />
+    <div class="paginator">
+      <label>
+        Par page
+        <select (change)="changeSize(($any($event.target)).value)">
+          <option [selected]="size===3" value="3">3</option>
+          <option [selected]="size===5" value="5">5</option>
+          <option [selected]="size===10" value="10">10</option>
+          <option [selected]="size===15" value="15">15</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  @if (errorMessage) {
+  <div class="alert alert-error">{{ errorMessage }}</div>
+  }
+
+  @if (loading) {
+  <div class="loading">Chargement des candidatures...</div>
+  } @else if (doctors.length === 0) {
+  <div class="empty">Aucune candidature en attente.</div>
+  } @else {
+  <div class="table-wrap">
+    <table class="doctors-table">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Spécialité</th>
+          <th>Expérience</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (doctor of doctors; track doctor.id) {
+        <tr>
+          <td>{{ doctor.fullName }}</td>
+          <td>{{ doctor.email }}</td>
+          <td>{{ doctor.phone }}</td>
+          <td>{{ doctor.specialty }}</td>
+          <td>{{ doctor.yearsOfExperience }} an(s)</td>
+          <td class="actions">
+            <button type="button" class="btn btn-cv" (click)="viewCv(doctor)">
+              Voir le CV
+            </button>
+            <button type="button" class="btn btn-accept" [disabled]="isProcessing(doctor)" (click)="accept(doctor)">
+              {{ isProcessing(doctor) ? '...' : 'Accepter' }}
+            </button>
+            <button type="button" class="btn btn-reject" [disabled]="isProcessing(doctor)" (click)="reject(doctor)">
+              {{ isProcessing(doctor) ? '...' : 'Refuser' }}
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    <div class="paginator-bottom">
+      <button type="button" (click)="prevPage()" [disabled]="loading || page === 0">Précédent</button>
+      <span>Page {{ page + 1 }} / {{ totalPages }}</span>
+      <button type="button" (click)="nextPage()" [disabled]="loading || page + 1 >= totalPages">Suivant</button>
+    </div>
+  </div>
+  }
+</div>

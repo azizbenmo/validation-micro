@@ -1,0 +1,16 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('i') + ')'">
+  <div class="header-overlay">
+    <h2>Ajouter un Indicateur Clinique</h2>
+  </div>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="patientId" type="number" placeholder="ID Patient" />
+    <input formControlName="typeIndicateur" placeholder="Type d'indicateur" />
+    <input formControlName="valeur" type="number" step="0.01" placeholder="Valeur" />
+    <input formControlName="periode" placeholder="Période" />
+    <input formControlName="dateCalcul" type="date" placeholder="Date de calcul" />
+    <button type="submit">Ajouter Indicateur Clinique</button>
+  </div>
+</form>

@@ -1,0 +1,95 @@
+<div class="navbar" [style.background-image]="'url(' + imageService.getImage('a1') + ')'">
+  <div class="navbar-overlay">
+    <div class="navbar-left">
+      <div class="navbar-logo">
+        <span class="logo-circle">PN</span>
+      </div>
+      <div class="navbar-title">
+        <h1>Pedia Nephro</h1>
+        <span class="navbar-subtitle">Plateforme de suivi néphrologique pédiatrique</span>
+      </div>
+
+      <div class="navbar-dossier-dropdown" (mouseleave)="closeDossierMenu()">
+        <button
+          type="button"
+          class="dossier-menu-btn"
+          (click)="toggleDossierMenu()"
+          [class.active]="dossierMenuOpen"
+        >
+          📋 Dossier médical
+          <span class="dropdown-arrow">▼</span>
+        </button>
+        <ul class="dossier-dropdown-menu" [class.open]="dossierMenuOpen">
+          <li>
+            <a routerLink="/dashboard-layout/dossier-medical" (click)="closeDossierMenu()">
+              ➕ Ajouter dossier médical
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard-layout/patients-dossier" (click)="closeDossierMenu()">
+              👥 Liste des patients
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard-layout/hospitalisation" (click)="closeDossierMenu()">
+              🏥 Hospitalisation
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard-layout/alerte" (click)="closeDossierMenu()">
+              ⚠️ Alertes
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard-layout/examen-biologique" (click)="closeDossierMenu()">
+              🔬 Examen biologique
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard-layout/indicateur-clinique" (click)="closeDossierMenu()">
+              📊 Constantes vitales
+            </a>
+          </li>
+          <li>
+            <a routerLink="/dashboard-layout/resultat-biologique" (click)="closeDossierMenu()">
+              📄 Résultat biologique
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="navbar-center">
+      <div class="search-box">
+        <input
+          type="text"
+          placeholder="Rechercher un patient, un dossier, un examen..."
+        />
+        <button class="search-btn" type="button">
+          🔍
+        </button>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <div class="user-info">
+        <div class="user-avatar">
+          <span>U</span>
+        </div>
+        <div class="user-details">
+          <span class="user-name">Utilisateur</span>
+          <span class="user-role">Néphrologue</span>
+        </div>
+      </div>
+
+      <div class="auth-actions">
+        <button class="btn btn-outline" type="button">
+          Login
+        </button>
+        <button class="btn btn-primary" type="button">
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

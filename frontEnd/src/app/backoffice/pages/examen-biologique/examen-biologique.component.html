@@ -1,0 +1,16 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('b') + ')'">
+  <div class="header-overlay">
+    <h2>Ajouter un Examen Biologique</h2>
+  </div>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="patientId" type="number" placeholder="ID Patient" />
+    <input formControlName="typeExamen" placeholder="Type d'examen" />
+    <input formControlName="valeur" type="number" step="0.01" placeholder="Valeur" />
+    <input formControlName="unite" placeholder="Unité" />
+    <input formControlName="dateExamen" type="date" placeholder="Date d'examen" />
+    <button type="submit">Ajouter Examen Biologique</button>
+  </div>
+</form>

@@ -1,0 +1,95 @@
+<div class="doctor-registration-page">
+  <div class="card card-fade-in">
+    <h1 class="card-title">Formulaire de candidature médecin</h1>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form-fields">
+      <div class="field">
+        <label for="fullName">Nom complet <span class="required">*</span></label>
+        <input id="fullName" type="text" formControlName="fullName" placeholder="Nom et prénom" />
+        @if (hasError('fullName', 'required')) {
+          <span class="error-msg">Le nom complet est obligatoire.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email <span class="required">*</span></label>
+        <input id="email" type="email" formControlName="email" placeholder="exemple&#64;email.com" />
+        @if (hasError('email', 'required')) {
+          <span class="error-msg">L'email est obligatoire.</span>
+        }
+        @if (hasError('email', 'email')) {
+          <span class="error-msg">Format d'email invalide.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe <span class="required">*</span></label>
+        <input id="password" type="password" formControlName="password" placeholder="Min. 6 caractères" />
+        @if (hasError('password', 'required')) {
+          <span class="error-msg">Le mot de passe est obligatoire.</span>
+        }
+        @if (hasError('password', 'minlength')) {
+          <span class="error-msg">Le mot de passe doit contenir au moins 6 caractères.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="phone">Numéro de téléphone <span class="required">*</span></label>
+        <input id="phone" type="tel" formControlName="phone" placeholder="+33 6 12 34 56 78" />
+        @if (hasError('phone', 'required')) {
+          <span class="error-msg">Le numéro de téléphone est obligatoire.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="specialty">Spécialité <span class="required">*</span></label>
+        <select id="specialty" formControlName="specialty">
+          <option value="">-- Choisir --</option>
+          <option *ngFor="let s of specialties" [value]="s">{{ s }}</option>
+        </select>
+        <span *ngIf="hasError('specialty', 'required')" class="error-msg">La spécialité est obligatoire.</span>
+      </div>
+
+      <div class="field">
+        <label for="yearsOfExperience">Années d'expérience <span class="required">*</span></label>
+        <input id="yearsOfExperience" type="number" formControlName="yearsOfExperience" min="0" max="50" placeholder="0" />
+        @if (hasError('yearsOfExperience', 'required')) {
+          <span class="error-msg">Les années d'expérience sont obligatoires.</span>
+        }
+        @if (form.get('yearsOfExperience')?.hasError('min') || form.get('yearsOfExperience')?.hasError('max')) {
+          <span class="error-msg">Valeur entre 0 et 50.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label>CV (PDF uniquement) <span class="required">*</span></label>
+        <div class="file-upload">
+          <input
+            type="file"
+            accept=".pdf,application/pdf"
+            (change)="onFileChange($event)"
+            #cvInput
+          />
+          <span class="file-name">{{ cvFile ? cvFile.name : 'Choisir un fichier PDF' }}</span>
+        </div>
+        @if (hasError('cv', 'required')) {
+          <span class="error-msg">Le CV (PDF) est obligatoire.</span>
+        }
+        @if (hasError('cv', 'pdfOnly')) {
+          <span class="error-msg">Seuls les fichiers PDF sont acceptés.</span>
+        }
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="form.invalid || loading">
+        <span *ngIf="loading"><span class="spinner"></span> Envoi en cours...</span>
+        <span *ngIf="!loading">Envoyer ma candidature</span>
+      </button>
+    </form>
+  </div>
+
+  @if (snackbarVisible) {
+    <div class="snackbar" [class.snackbar-success]="successMessage" [class.snackbar-error]="errorMessage">
+      {{ successMessage || errorMessage }}
+    </div>
+  }
+</div>

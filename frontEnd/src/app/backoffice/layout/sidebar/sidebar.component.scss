@@ -1,0 +1,75 @@
+.sidebar {
+  width: 240px;
+  background: #cfe8f9;
+  padding: 20px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.logo {
+  margin-bottom: 20px;
+  flex-shrink: 0;
+  
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #9ccbf1;
+    border-radius: 3px;
+    
+    &:hover {
+      background: #7bb3e0;
+    }
+  }
+  
+  li {
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    transition: background 0.2s;
+    font-size: 14px;
+    
+    &:hover {
+      background: #9ccbf1;
+    }
+    
+    &.active {
+      background: #9ccbf1;
+      font-weight: 600;
+    }
+  }
+}
+
+.settings {
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-top: 10px;
+  flex-shrink: 0;
+  
+  &:hover {
+    background: #9ccbf1;
+  }
+}

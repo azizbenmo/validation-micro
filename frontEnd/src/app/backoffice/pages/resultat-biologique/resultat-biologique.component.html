@@ -1,0 +1,14 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('c') + ')'">
+  <div class="header-overlay">
+    <h2>Ajouter un Résultat Biologique</h2>
+  </div>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="examenId" type="number" placeholder="ID Examen" />
+    <input formControlName="valeurCalculee" type="number" step="0.01" placeholder="Valeur calculée" />
+    <textarea formControlName="interpretation" placeholder="Interprétation" rows="4"></textarea>
+    <button type="submit">Ajouter Résultat Biologique</button>
+  </div>
+</form>

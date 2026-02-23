@@ -1,0 +1,229 @@
+.admin-doctor-review {
+  padding: 24px;
+  background: #f6f8fa;
+  min-height: 100vh;
+}
+
+.page-header-inner {
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0 0 4px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 0 #e3e8ef;
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: 15px;
+    color: #64748b;
+    font-style: italic;
+  }
+}
+
+.list-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  gap: 12px;
+}
+.list-header input[type="text"] {
+  padding: 9px 16px;
+  border: 1.5px solid #b3c6e0;
+  border-radius: 24px;
+  font-size: 15px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+  background: #f7fafd;
+  box-shadow: 0 1px 2px rgba(156, 203, 241, 0.08);
+  margin-right: 12px;
+}
+.list-header input[type="text"]:focus {
+  border-color: #4f8edc;
+  box-shadow: 0 0 0 2px #cfe2fa;
+  background: #fff;
+}
+.paginator, .paginator-bottom {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0;
+}
+.paginator button, .paginator-bottom button {
+  background: #e3eefd;
+  color: #2563eb;
+  border: none;
+  border-radius: 20px;
+  padding: 7px 18px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  margin: 0 4px;
+  transition: background 0.2s, color 0.2s;
+}
+.paginator button:disabled, .paginator-bottom button:disabled {
+  background: #f1f5f9;
+  color: #b0b8c1;
+  cursor: not-allowed;
+}
+.paginator button:not(:disabled):hover, .paginator-bottom button:not(:disabled):hover {
+  background: #2563eb;
+  color: #fff;
+}
+.paginator span, .paginator-bottom span {
+  font-size: 15px;
+  color: #333;
+  font-weight: 500;
+}
+.paginator select, .paginator-bottom select {
+  border-radius: 16px;
+  padding: 4px 10px;
+  border: 1px solid #b3c6e0;
+  background: #f7fafd;
+  font-size: 14px;
+  margin-left: 6px;
+}
+.paginator label, .paginator-bottom label {
+  font-size: 14px;
+  color: #555;
+  margin-right: 4px;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.alert-error {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.loading,
+.empty {
+  padding: 32px;
+  text-align: center;
+  color: #64748b;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.table-wrap {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.doctors-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  thead {
+    background: #f4f7fb;
+
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 600;
+      color: #475569;
+      border-bottom: 1px solid #e2e8f0;
+    }
+  }
+
+  tbody {
+    tr {
+      &:nth-child(even) {
+        background: #fafbff;
+      }
+
+      &:hover {
+        background: #f0f9ff;
+        box-shadow: 0 2px 8px #e0e7ef33;
+      }
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    td.actions {
+      white-space: nowrap;
+
+      .btn {
+        margin-right: 8px;
+        padding: 8px 14px;
+        font-size: 13px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: opacity 0.2s;
+
+        &:last-child {
+          margin-right: 0;
+        }
+
+        &:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+      }
+
+      .btn-cv {
+        background: #e0f2fe;
+        color: #0369a1;
+
+        &:hover:not(:disabled) {
+          background: #bae6fd;
+        }
+      }
+
+      .btn-accept {
+        background: #d1fae5;
+        color: #047857;
+
+        &:hover:not(:disabled) {
+          background: #a7f3d0;
+        }
+      }
+
+      .btn-reject {
+        background: #fee2e2;
+        color: #b91c1c;
+
+        &:hover:not(:disabled) {
+          background: #fecaca;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-doctor-review {
+    padding: 16px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .doctors-table {
+    min-width: 640px;
+  }
+}

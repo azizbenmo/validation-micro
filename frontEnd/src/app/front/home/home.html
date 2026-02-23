@@ -1,0 +1,378 @@
+<app-front-navbar></app-front-navbar>
+
+<div class="home">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-background">
+      <div class="hero-shape hero-shape-1"></div>
+      <div class="hero-shape hero-shape-2"></div>
+    </div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-icon">🏥</span>
+          <span>Centre d'Excellence en Néphrologie Pédiatrique</span>
+        </div>
+        <h1 class="hero-title">
+          Votre enfant mérite les meilleurs soins
+          <span class="gradient-text">rénaux</span>
+        </h1>
+        <p class="hero-description">
+          PediaNephro est votre partenaire de confiance pour le suivi médical de votre enfant. 
+          Une plateforme sécurisée qui connecte les familles aux meilleurs spécialistes en néphrologie pédiatrique.
+        </p>
+        <div class="hero-actions">
+          <a routerLink="/parent-registration" class="btn-hero btn-hero-primary">
+            <span class="btn-icon">👨‍👩‍👧‍👦</span>
+            <span class="btn-text">
+              <span class="btn-label">Je suis Parent</span>
+              <span class="btn-subtitle">Accéder au suivi médical</span>
+            </span>
+          </a>
+          <a routerLink="/doctor-registration" class="btn-hero btn-hero-secondary">
+            <span class="btn-icon">👨‍⚕️</span>
+            <span class="btn-text">
+              <span class="btn-label">Je suis Médecin</span>
+              <span class="btn-subtitle">Rejoindre la plateforme</span>
+            </span>
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <span class="trust-icon">🔒</span>
+            <span>Données sécurisées</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">✅</span>
+            <span>Médecins certifiés</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">💚</span>
+            <span>Accompagnement personnalisé</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrapper">
+          <div class="medical-illustration">
+            <div class="illustration-circle circle-1"></div>
+            <div class="illustration-circle circle-2"></div>
+            <div class="illustration-circle circle-3"></div>
+            <div class="medical-icon-main">🏥</div>
+          </div>
+          <div class="floating-card card-1">
+            <div class="card-icon">💊</div>
+            <div class="card-content">
+              <span class="card-title">Soins personnalisés</span>
+              <span class="card-subtitle">Pour chaque enfant</span>
+            </div>
+          </div>
+          <div class="floating-card card-2">
+            <div class="card-icon">📊</div>
+            <div class="card-content">
+              <span class="card-title">Suivi en temps réel</span>
+              <span class="card-subtitle">Dossier médical numérique</span>
+            </div>
+          </div>
+          <div class="floating-card card-3">
+            <div class="card-icon">👨‍⚕️</div>
+            <div class="card-content">
+              <span class="card-title">Équipe experte</span>
+              <span class="card-subtitle">Spécialistes certifiés</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stats-container">
+      <div class="stats-header">
+        <h2 class="stats-title">PediaNephro en chiffres</h2>
+        <p class="stats-subtitle">Des résultats qui témoignent de notre engagement</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let stat of stats">
+          <div class="stat-card-inner">
+            <div class="stat-icon-wrapper">
+              <div class="stat-icon">{{ stat.icon }}</div>
+            </div>
+            <div class="stat-number" [attr.data-target]="stat.number" >{{ stat.number }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services">
+    <div class="services-container">
+      <div class="services-header">
+        <h2 class="services-title">Nos Services</h2>
+        <p class="services-subtitle">
+          Une plateforme complète pour le suivi médical de votre enfant
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon-wrapper service-icon-blue">
+            <div class="service-icon">📋</div>
+          </div>
+          <h3 class="service-title">Dossier Médical Numérique</h3>
+          <p class="service-description">
+            Accédez à tout l'historique médical de votre enfant en un clic. 
+            Dossiers sécurisés, accessibles 24/7, partagés avec votre équipe médicale.
+          </p>
+          <div class="service-features">
+            <span class="feature-tag">🔒 Sécurisé</span>
+            <span class="feature-tag">📱 Accessible</span>
+            <span class="feature-tag">🔄 Mis à jour</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon-wrapper service-icon-green">
+            <div class="service-icon">💚</div>
+          </div>
+          <h3 class="service-title">Suivi Médical Personnalisé</h3>
+          <p class="service-description">
+            Un accompagnement sur mesure avec des rendez-vous réguliers, 
+            des alertes personnalisées et un suivi continu de la santé rénale de votre enfant.
+          </p>
+          <div class="service-features">
+            <span class="feature-tag">📅 Rendez-vous</span>
+            <span class="feature-tag">🔔 Alertes</span>
+            <span class="feature-tag">📊 Rapports</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon-wrapper service-icon-purple">
+            <div class="service-icon">🔬</div>
+          </div>
+          <h3 class="service-title">Analyses & Examens</h3>
+          <p class="service-description">
+            Consultez les résultats d'analyses biologiques, examens et rapports cliniques 
+            directement depuis votre espace personnel.
+          </p>
+          <div class="service-features">
+            <span class="feature-tag">📈 Résultats</span>
+            <span class="feature-tag">📄 Rapports</span>
+            <span class="feature-tag">📊 Graphiques</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon-wrapper service-icon-orange">
+            <div class="service-icon">💊</div>
+          </div>
+          <h3 class="service-title">Prescriptions & Traitements</h3>
+          <p class="service-description">
+            Gérez les prescriptions médicales et suivez les traitements en cours 
+            avec des rappels automatiques et un historique complet.
+          </p>
+          <div class="service-features">
+            <span class="feature-tag">💉 Prescriptions</span>
+            <span class="feature-tag">⏰ Rappels</span>
+            <span class="feature-tag">📝 Historique</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon-wrapper service-icon-teal">
+            <div class="service-icon">🏥</div>
+          </div>
+          <h3 class="service-title">Hospitalisation & Greffe</h3>
+          <p class="service-description">
+            Suivez les périodes d'hospitalisation et les informations relatives 
+            aux greffes rénales avec un accès complet aux dossiers.
+          </p>
+          <div class="service-features">
+            <span class="feature-tag">🏥 Hospitalisation</span>
+            <span class="feature-tag">🫘 Greffe</span>
+            <span class="feature-tag">📋 Dossiers</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon-wrapper service-icon-pink">
+            <div class="service-icon">📅</div>
+          </div>
+          <h3 class="service-title">Événements & Formations</h3>
+          <p class="service-description">
+            Participez à des événements médicaux, conférences et formations 
+            pour rester informé des dernières avancées en néphrologie pédiatrique.
+          </p>
+          <div class="service-features">
+            <span class="feature-tag">📅 Événements</span>
+            <span class="feature-tag">🎓 Formations</span>
+            <span class="feature-tag">🤝 Réseau</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust & Security Section -->
+  <section class="trust-security">
+    <div class="trust-security-container">
+      <div class="trust-security-header">
+        <h2 class="trust-security-title">Votre confiance, notre priorité</h2>
+        <p class="trust-security-subtitle">
+          PediaNephro garantit la sécurité, la confidentialité et l'excellence médicale
+        </p>
+      </div>
+      <div class="trust-security-grid">
+        <div class="trust-card">
+          <div class="trust-card-icon">🔒</div>
+          <h3 class="trust-card-title">Protection des Données</h3>
+          <p class="trust-card-description">
+            Vos données médicales sont chiffrées et protégées selon les normes 
+            les plus strictes (RGPD, HIPAA). Accès sécurisé et authentification renforcée.
+          </p>
+          <ul class="trust-card-list">
+            <li>✅ Chiffrement de bout en bout</li>
+            <li>✅ Conformité RGPD</li>
+            <li>✅ Sauvegardes sécurisées</li>
+          </ul>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-card-icon">👨‍⚕️</div>
+          <h3 class="trust-card-title">Médecins Certifiés</h3>
+          <p class="trust-card-description">
+            Tous nos médecins sont certifiés, spécialisés en néphrologie pédiatrique 
+            et régulièrement formés aux dernières pratiques médicales.
+          </p>
+          <ul class="trust-card-list">
+            <li>✅ Certification médicale</li>
+            <li>✅ Formation continue</li>
+            <li>✅ Expertise reconnue</li>
+          </ul>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-card-icon">⭐</div>
+          <h3 class="trust-card-title">Standards Médicaux</h3>
+          <p class="trust-card-description">
+            Nous respectons les standards internationaux de qualité des soins 
+            et suivons les recommandations des sociétés savantes de néphrologie pédiatrique.
+          </p>
+          <ul class="trust-card-list">
+            <li>✅ Standards internationaux</li>
+            <li>✅ Recommandations médicales</li>
+            <li>✅ Qualité certifiée</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="cta-final">
+    <div class="cta-final-container">
+      <div class="cta-final-header">
+        <h2 class="cta-final-title">Rejoignez PediaNephro aujourd'hui</h2>
+        <p class="cta-final-subtitle">
+          Choisissez votre profil et commencez votre parcours avec nous
+        </p>
+      </div>
+      <div class="cta-final-cards">
+        <div class="cta-card cta-card-parent">
+          <div class="cta-card-header">
+            <div class="cta-card-icon">👨‍👩‍👧‍👦</div>
+            <h3 class="cta-card-title">Pour les Parents</h3>
+          </div>
+          <p class="cta-card-description">
+            Accédez au suivi médical complet de votre enfant, consultez les résultats, 
+            gérez les rendez-vous et restez connecté avec votre équipe médicale.
+          </p>
+          <ul class="cta-card-benefits">
+            <li>📋 Dossier médical numérique</li>
+            <li>📊 Suivi en temps réel</li>
+            <li>📅 Gestion des rendez-vous</li>
+            <li>💊 Suivi des traitements</li>
+          </ul>
+          <a routerLink="/parent-registration" class="cta-card-button cta-button-parent">
+            <span>S'inscrire en tant que Parent</span>
+            <span class="cta-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="cta-card cta-card-doctor">
+          <div class="cta-card-header">
+            <div class="cta-card-icon">👨‍⚕️</div>
+            <h3 class="cta-card-title">Pour les Médecins</h3>
+          </div>
+          <p class="cta-card-description">
+            Rejoignez une plateforme professionnelle pour gérer vos patients, 
+            accéder aux dossiers médicaux et collaborer avec vos pairs.
+          </p>
+          <ul class="cta-card-benefits">
+            <li>👥 Gestion des patients</li>
+            <li>📝 Dossiers médicaux complets</li>
+            <li>🤝 Collaboration entre pairs</li>
+            <li>📊 Outils d'analyse avancés</li>
+          </ul>
+          <a routerLink="/doctor-registration" class="cta-card-button cta-button-doctor">
+            <span>S'inscrire en tant que Médecin</span>
+            <span class="cta-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="PediaNephro Logo">
+            <span>PédiaNéphro</span>
+          </div>
+          <p class="footer-tagline">
+            Votre partenaire de confiance en néphrologie pédiatrique
+          </p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Navigation</h4>
+            <a routerLink="/">Accueil</a>
+            <a routerLink="/login">Connexion</a>
+            <a routerLink="/parent-registration">Inscription Parent</a>
+            <a routerLink="/doctor-registration">Inscription Médecin</a>
+          </div>
+          <div class="footer-column">
+            <h4>Services</h4>
+            <a href="#">Dossier Médical</a>
+            <a href="#">Suivi Médical</a>
+            <a href="#">Analyses</a>
+            <a href="#">Prescriptions</a>
+          </div>
+          <div class="footer-column">
+            <h4>À propos</h4>
+            <a href="#">Notre mission</a>
+            <a href="#">Équipe médicale</a>
+            <a href="#">Contact</a>
+            <a href="#">Confidentialité</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 PediaNephro - Centre de Néphrologie Pédiatrique. Tous droits réservés.</p>
+        <div class="footer-legal">
+          <a href="#">Mentions légales</a>
+          <span>•</span>
+          <a href="#">Politique de confidentialité</a>
+          <span>•</span>
+          <a href="#">CGU</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

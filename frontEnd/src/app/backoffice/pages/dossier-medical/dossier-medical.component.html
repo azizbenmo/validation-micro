@@ -1,0 +1,15 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('a3') + ')'">
+  <div class="header-overlay">
+    <h2>Ajouter un Dossier Médical</h2>
+  </div>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="patientId" type="number" placeholder="ID Patient" />
+    <textarea formControlName="antecedents" placeholder="Antécédents" rows="4"></textarea>
+    <textarea formControlName="allergies" placeholder="Allergies" rows="4"></textarea>
+    <textarea formControlName="pathologiesChroniques" placeholder="Pathologies chroniques" rows="4"></textarea>
+    <button type="submit">Ajouter Dossier Médical</button>
+  </div>
+</form>

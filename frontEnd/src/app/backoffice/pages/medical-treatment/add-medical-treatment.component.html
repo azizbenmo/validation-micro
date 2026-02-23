@@ -1,0 +1,31 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('n') + ')'">
+  <div class="header-overlay">
+    <h2>Add Medical Treatment</h2>
+  </div>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input 
+      formControlName="patientName"
+      placeholder="Patient's first name" 
+    />
+    <input 
+      formControlName="doctorName"
+      placeholder="Doctor's name" 
+    />
+    <input 
+      formControlName="medication"
+      placeholder="Medication" 
+    />
+    <input 
+      formControlName="treatment"
+      placeholder="Treatment" 
+    />
+    <input 
+      formControlName="prescription"
+      placeholder="Prescription" 
+    />
+    <button type="submit">Add Medical Treatment</button>
+  </div>
+</form>

@@ -1,0 +1,55 @@
+<app-front-navbar></app-front-navbar>
+
+<div class="verification-page">
+    <div class="container">
+        <div class="card">
+
+            <!-- Loading State -->
+            <div *ngIf="loading" class="state-content">
+                <div class="spinner"></div>
+                <h2>Vérification en cours...</h2>
+                <p>Veuillez patienter pendant que nous validons votre compte.</p>
+            </div>
+
+            <!-- Result States -->
+            <div *ngIf="!loading" class="state-content" [ngSwitch]="status">
+
+                <!-- Success -->
+                <div *ngSwitchCase="'success'" class="fade-in">
+                    <div class="icon-circle success">✔</div>
+                    <h1>Compte activé !</h1>
+                    <p>Votre adresse email a été vérifiée avec succès. Vous pouvez maintenant vous connecter à votre
+                        compte.</p>
+                    <button routerLink="/login" class="btn btn-primary">Se connecter</button>
+                </div>
+
+                <!-- Invalid Token -->
+                <div *ngSwitchCase="'invalid'" class="fade-in">
+                    <div class="icon-circle error">✖</div>
+                    <h1>Lien invalide</h1>
+                    <p>Ce lien de vérification semble être invalide ou corrompu. Veuillez vérifier l'email que vous avez
+                        reçu.</p>
+                    <button routerLink="/login" class="btn btn-outline">Retour à la connexion</button>
+                </div>
+
+                <!-- Expired Token -->
+                <div *ngSwitchCase="'expired'" class="fade-in">
+                    <div class="icon-circle warning">⏳</div>
+                    <h1>Lien expiré</h1>
+                    <p>Ce lien de vérification a expiré. Pour des raisons de sécurité, les liens de vérification ont une
+                        durée de validité limitée.</p>
+                    <button routerLink="/forgot-password" class="btn btn-primary">Renvoyer un email</button>
+                </div>
+
+                <!-- Generic Error -->
+                <div *ngSwitchDefault class="fade-in">
+                    <div class="icon-circle error">!</div>
+                    <h1>Erreur de vérification</h1>
+                    <p>{{ errorMessage || 'Une erreur imprévue est survenue.' }}</p>
+                    <button routerLink="/home" class="btn btn-outline">Retour à l'accueil</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

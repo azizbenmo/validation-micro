@@ -1,0 +1,28 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('g') + ')'">
+  <div class="header-overlay">
+    <h2>Ajouter une Alerte</h2>
+  </div>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="patientId" type="number" placeholder="ID Patient" />
+    <input formControlName="typeAlerte" placeholder="Type d'alerte" />
+    <select formControlName="niveau">
+      <option value="">Sélectionner le niveau</option>
+      <option value="Faible">Faible</option>
+      <option value="Moyen">Moyen</option>
+      <option value="Élevé">Élevé</option>
+      <option value="Critique">Critique</option>
+    </select>
+    <textarea formControlName="message" placeholder="Message" rows="4"></textarea>
+    <input formControlName="dateAlerte" type="date" placeholder="Date d'alerte" />
+    <select formControlName="statut">
+      <option value="">Sélectionner le statut</option>
+      <option value="Non lu">Non lu</option>
+      <option value="Lu">Lu</option>
+      <option value="Traité">Traité</option>
+    </select>
+    <button type="submit">Ajouter Alerte</button>
+  </div>
+</form>

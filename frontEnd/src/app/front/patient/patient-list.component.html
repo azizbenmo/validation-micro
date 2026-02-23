@@ -1,0 +1,76 @@
+<app-front-navbar></app-front-navbar>
+
+<div class="patient-container">
+  <div class="page-intro">
+    <h2>Mes Patients</h2>
+    <p>Gérez les dossiers médicaux de vos enfants en toute simplicité</p>
+  </div>
+
+  <div class="action-bar">
+    <div class="search-wrapper">
+      <input type="text" placeholder="Rechercher un patient par son nom..." #searchInput>
+    </div>
+    <button (click)="refreshPatients()" class="btn-refresh" title="Rafraîchir">
+      🔄
+    </button>
+    <button (click)="addPatient()" class="btn-add">
+      <span>+</span> Ajouter un Patient
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Chargement des patients...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-state">
+    <span class="error-icon">⚠️</span>
+    <p>{{ error }}</p>
+    <button (click)="refreshPatients()" class="btn-retry">Réessayer</button>
+  </div>
+
+  <div class="patient-grid" *ngIf="!loading && !error">
+    <div *ngFor="let patient of patients" class="patient-card">
+      <div class="card-header">
+        <div class="avatar-placeholder">
+          {{ patient.gender === 'M' ? '👦' : '👧' }}
+        </div>
+        <div class="info-basic">
+          <h3>{{ patient.fullName || patient.name }}</h3>
+          <span>Enfant de {{ patient.parentName || 'Parent' }}</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="detail-item">
+          <span class="label">Date de Naissance</span>
+          <span>{{ patient.birthDate | date:'dd MMMM yyyy' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Groupe Sanguin</span>
+          <span class="badge">{{ patient.bloodGroup || 'N/A' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Allergies</span>
+          <span [class.allergies]="patient.allergies">{{ patient.allergies || 'Aucune' }}</span>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button (click)="editPatient(patient)" class="btn-edit">Détails / Modifier</button>
+        <button (click)="deletePatient(patient)" class="btn-delete">Supprimer</button>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="patients.length === 0" class="empty-state">
+      <span class="empty-icon">🧸</span>
+      <h3>Aucun patient trouvé</h3>
+      <p>Commencez par ajouter un nouveau patient à votre liste.</p>
+    </div>
+  </div>
+</div>
+
+<app-patient-form *ngIf="showForm" [patient]="selectedPatient" (close)="onFormClose($event)"></app-patient-form>

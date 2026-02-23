@@ -1,0 +1,25 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('a') + ')'">
+  <div class="header-overlay">
+    <h2>Ajouter une Greffe Rénale</h2>
+  </div>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="patientId" type="number" placeholder="ID Patient" />
+    <input formControlName="dateGreffe" type="date" placeholder="Date de greffe" />
+    <select formControlName="typeGreffe">
+      <option value="">Sélectionner le type de greffe</option>
+      <option value="Cadavre">Cadavre</option>
+      <option value="Vivant">Vivant</option>
+    </select>
+    <input formControlName="donneur" placeholder="Donneur" />
+    <select formControlName="statut">
+      <option value="">Sélectionner le statut</option>
+      <option value="En cours">En cours</option>
+      <option value="Réussi">Réussi</option>
+      <option value="Rejet">Rejet</option>
+    </select>
+    <button type="submit">Ajouter Greffe Rénale</button>
+  </div>
+</form>

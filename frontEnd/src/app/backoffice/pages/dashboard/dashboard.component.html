@@ -1,0 +1,21 @@
+<div class="dashboard-header" [style.background-image]="'url(' + imageService.getImage('a1') + ')'">
+  <div class="overlay">
+    <h1>Dashboard</h1>
+    <p>Bienvenue dans Pedia Nephro</p>
+  </div>
+</div>
+
+<div class="dashboard-content">
+  <div class="cards-grid">
+    @for (card of cards; track card.route) {
+      <a [routerLink]="card.route" class="card-link">
+        <div class="card" [style.background-image]="'url(' + imageService.getImage(card.image) + ')'">
+          <div class="card-overlay">
+            <h3>{{ card.title }}</h3>
+            <p>{{ card.description }}</p>
+          </div>
+        </div>
+      </a>
+    }
+  </div>
+</div>

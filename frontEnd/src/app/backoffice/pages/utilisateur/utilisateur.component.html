@@ -1,0 +1,93 @@
+<div class="page-header" [style.background-image]="'url(' + imageService.getImage('k') + ')'">
+  <div class="header-overlay">
+    <h2>Utilisateurs</h2>
+  </div>
+</div>
+
+<div class="user-list">
+  <div class="list-header">
+    <h3>Liste des utilisateurs</h3>
+    <div>
+      <input type="text" placeholder="Rechercher (username, email, id)…"
+        (input)="onSearch(($any($event.target)).value)" />
+    </div>
+    <button type="button" (click)="showForm = !showForm">
+      {{ showForm ? 'Fermer' : 'Ajouter utilisateur' }}
+    </button>
+  </div>
+
+  <div *ngIf="loading">Chargement des utilisateurs...</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <table *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>Nom d'utilisateur</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Actif</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngIf="users$ | async as list">
+        <tr *ngIf="list.length === 0">
+          <td colspan="5">Aucun utilisateur pour le moment.</td>
+        </tr>
+        <tr *ngFor="let user of list">
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role }}</td>
+          <td>{{ user.active ? 'Oui' : 'Non' }}</td>
+          <td class="actions">
+            <button type="button" class="btn-small" (click)="editUser(user)">Modifier</button>
+            <button type="button" class="btn-small btn-danger" (click)="deleteUser(user)">Supprimer</button>
+          </td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+  <div *ngIf="!loading">
+    <div class="user-list-paginator">
+      <button type="button" (click)="prevPage()" [disabled]="loading || page === 0">Précédent</button>
+      <span>Page {{ page + 1 }} / {{ totalPages }}</span>
+      <button type="button" (click)="nextPage()" [disabled]="loading || page + 1 >= totalPages">Suivant</button>
+      <label>
+        Par page
+        <select (change)="changeSize(($any($event.target)).value)">
+          <option [selected]="size===3" value="3">3</option>
+          <option [selected]="size===5" value="5">5</option>
+          <option [selected]="size===10" value="10">10</option>
+          <option [selected]="size===15" value="15">15</option>
+        </select>
+      </label>
+      <span class="total-elements">Total: {{ totalElements }}</span>
+    </div>
+  </div>
+</div>
+
+<form *ngIf="showForm" [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="form-content">
+    <input formControlName="username" placeholder="Nom d'utilisateur" />
+    <input formControlName="password" type="password" placeholder="Mot de passe" />
+    <input formControlName="email" type="email" placeholder="Email" />
+    <div>
+      <select formControlName="role" [class.error-input]="form.get('role')?.invalid && form.get('role')?.touched">
+        <option value="">Sélectionner un rôle</option>
+        <option *ngFor="let r of Roles" [value]="r">{{ r }}</option>
+      </select>
+      <small *ngIf="form.get('role')?.invalid && form.get('role')?.touched" class="error-text">Le rôle est
+        obligatoire.</small>
+    </div>
+    <br />
+    <label>
+      <input formControlName="active" type="checkbox" />
+      Actif
+    </label>
+    <br />
+
+    <button type="submit">
+      {{ editingUser ? 'Mettre à jour' : 'Ajouter Utilisateur' }}
+    </button>
+  </div>
+</form>

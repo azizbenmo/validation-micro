@@ -1,0 +1,65 @@
+<nav class="navbar">
+  <div class="nav-container">
+
+    <!-- Logo -->
+    <a routerLink="/" class="nav-logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="Logo">
+      <div class="logo-text">
+        <span class="logo-title">PédiaNéphro</span>
+        <span class="logo-sub">Centre de Néphrologie Pédiatrique</span>
+      </div>
+    </a>
+
+    <!-- Links -->
+    <ul class="nav-links" [class.open]="menuOpen">
+      <li>
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="menuOpen=false">
+          🏠 Accueil
+        </a>
+      </li>
+      <li>
+        <a routerLink="/evenements" routerLinkActive="active" (click)="menuOpen=false">
+          📅 Événements
+        </a>
+      </li>
+      <li>
+        <a routerLink="/partenaires" routerLinkActive="active" (click)="menuOpen=false">
+          🤝 Partenaires
+        </a>
+      </li>
+
+      <li class="nav-dropdown" *ngIf="!isLoggedIn">
+        <a href="#" (click)="$event.preventDefault(); menuOpen=false" class="dropdown-toggle">
+          📝 Inscription
+        </a>
+        <ul class="dropdown-menu">
+          <li>
+            <a routerLink="/doctor-registration" (click)="menuOpen=false">
+              👨‍⚕️ Médecin
+            </a>
+          </li>
+          <li>
+            <a routerLink="/parent-registration" (click)="menuOpen=false">
+              👨‍👩‍👧‍👦 Parent
+            </a>
+          </li>
+        </ul>
+      </li>
+      <!-- User Menu -->
+      <li *ngIf="isLoggedIn && isParent">
+        <a routerLink="/patient-list" (click)="menuOpen=false">👶 Mes enfants</a>
+      </li>
+      <li class="user-menu-item">
+        <app-user-menu></app-user-menu>
+      </li>
+    </ul>
+
+    <!-- Burger Menu -->
+    <button class="burger" (click)="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</nav>

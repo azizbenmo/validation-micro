@@ -1,0 +1,96 @@
+<app-front-navbar></app-front-navbar>
+
+<div class="profile-page">
+  <div class="profile-container">
+    <h1 class="profile-title">Mon profil</h1>
+
+    <div *ngIf="loading" class="profile-loading">
+      <div class="spinner"></div>
+      <p>Chargement du profil...</p>
+    </div>
+
+    <div *ngIf="error" class="profile-error">
+      <span class="error-icon">⚠️</span>
+      <p>{{ error }}</p>
+    </div>
+
+    <div *ngIf="!loading && !error && profile" class="profile-card">
+      <div class="card-header">
+        <div class="avatar">
+          <span class="avatar-initial">{{ (displayName | slice:0:1) | uppercase }}</span>
+        </div>
+        <h2 class="card-name">{{ displayName }}</h2>
+        <span class="card-role">{{ roleLabel }}</span>
+      </div>
+
+      <div class="card-body">
+        <ul class="info-list">
+          <li class="info-item">
+            <span class="info-icon">👤</span>
+            <div class="info-content">
+              <span class="info-label">Nom</span>
+              <span class="info-value">{{ displayName }}</span>
+            </div>
+          </li>
+          <li class="info-item">
+            <span class="info-icon">✉️</span>
+            <div class="info-content">
+              <span class="info-label">Email</span>
+              <span class="info-value">{{ profile.email || '—' }}</span>
+            </div>
+          </li>
+          <li class="info-item">
+            <span class="info-icon">🎭</span>
+            <div class="info-content">
+              <span class="info-label">Rôle</span>
+              <span class="info-value">{{ roleLabel }}</span>
+            </div>
+          </li>
+          <li class="info-item" *ngIf="profile.phone">
+            <span class="info-icon">📞</span>
+            <div class="info-content">
+              <span class="info-label">Téléphone</span>
+              <span class="info-value">{{ profile.phone }}</span>
+            </div>
+          </li>
+          <li class="info-item" *ngIf="profile.address">
+            <span class="info-icon">📍</span>
+            <div class="info-content">
+              <span class="info-label">Adresse</span>
+              <span class="info-value">{{ profile.address }}</span>
+            </div>
+          </li>
+
+          <!-- PARENT: Nombre d'enfants -->
+          <li class="info-item highlight" *ngIf="profile.role === 'PARENT' && profile.totalChildren !== undefined">
+            <span class="info-icon">👶</span>
+            <div class="info-content">
+              <span class="info-label">Nombre d'enfants</span>
+              <span class="info-value">{{ profile.totalChildren }}</span>
+            </div>
+          </li>
+
+          <!-- DOCTOR: Spécialité et N° licence -->
+          <li class="info-item highlight" *ngIf="profile.role === 'DOCTOR' && profile.speciality">
+            <span class="info-icon">🩺</span>
+            <div class="info-content">
+              <span class="info-label">Spécialité</span>
+              <span class="info-value">{{ profile.speciality }}</span>
+            </div>
+          </li>
+          <li class="info-item highlight" *ngIf="profile.role === 'DOCTOR' && profile.licenseNumber">
+            <span class="info-icon">📜</span>
+            <div class="info-content">
+              <span class="info-label">Numéro de licence</span>
+              <span class="info-value">{{ profile.licenseNumber }}</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card-footer">
+        <a routerLink="/home" class="btn-back">← Retour à l'accueil</a>
+      </div>
+    </div>
+  </div>
+</div>
